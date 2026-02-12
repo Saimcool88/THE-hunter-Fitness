@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hunter Fitness - Wolf Edition</title>
+
+<style>
+body{
+font-family: Arial, sans-serif;
+margin:0;
+background:#ffffff;
+color:#111;
+}
+
+header{
+text-align:center;
+padding:20px;
+background:#ff2e88;
+color:white;
+font-size:22px;
+font-weight:bold;
+}
+
+.container{
+padding:20px;
+}
+
+input, select, button{
+width:100%;
+padding:12px;
+margin:8px 0;
+border-radius:10px;
+border:1px solid #ddd;
+font-size:16px;
+}
+
+button{
+background:#ff2e88;
+color:white;
+border:none;
+font-weight:bold;
+}
+
+button:hover{
+background:#e02675;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+margin-bottom:15px;
+}
+
+.hidden{
+display:none;
+}
+
+.nav{
+position:fixed;
+bottom:0;
+width:100%;
+background:#fff;
+display:flex;
+justify-content:space-around;
+padding:10px 0;
+box-shadow:0 -3px 10px rgba(0,0,0,0.1);
+}
+
+.nav button{
+background:none;
+color:#ff2e88;
+font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>🐺 THE HUNTER FITNESS</header>
+
+<div class="container">
+
+<div id="login">
+<h3>Login</h3>
+<input id="mobile" placeholder="Mobile Number">
+<button onclick="showProfile()">Login</button>
+</div>
+
+<div id="profile" class="hidden">
+<h3>Client Profile</h3>
+<input id="name" placeholder="Name">
+<input id="age" placeholder="Age">
+<input id="height" placeholder="Height (cm)">
+<input id="weight" placeholder="Weight (kg)">
+<select id="goal">
+<option>Fat Loss</option>
+<option>Muscle Gain</option>
+<option>Pain Relief</option>
+</select>
+<button onclick="saveProfile()">Save & Continue</button>
+</div>
+
+<div id="dashboard" class="hidden">
+<h3>Dashboard</h3>
+<div class="card" id="clientData"></div>
+<button onclick="showWorkout()">Workout</button>
+<button onclick="showDiet()">Diet</button>
+<button onclick="showCalculator()">Calculator</button>
+</div>
+
+<div id="workout" class="hidden">
+<h3>Workout Plan</h3>
+<div class="card" id="workoutData"></div>
+<button onclick="backDashboard()">Back</button>
+</div>
+
+<div id="diet" class="hidden">
+<h3>Diet Plan</h3>
+<div class="card" id="dietData"></div>
+<button onclick="backDashboard()">Back</button>
+</div>
+
+<div id="calculator" class="hidden">
+<h3>BMI Calculator</h3>
+<input id="calcHeight" placeholder="Height (cm)">
+<input id="calcWeight" placeholder="Weight (kg)">
+<button onclick="calculateBMI()">Calculate</button>
+<div class="card" id="bmiResult"></div>
+<button onclick="backDashboard()">Back</button>
+</div>
+
+</div>
+
+<script>
+
+function showProfile(){
+document.getElementById("login").classList.add("hidden");
+document.getElementById("profile").classList.remove("hidden");
+}
+
+function saveProfile(){
+let name=document.getElementById("name").value;
+let age=document.getElementById("age").value;
+let height=document.getElementById("height").value;
+let weight=document.getElementById("weight").value;
+let goal=document.getElementById("goal").value;
+
+localStorage.setItem("name",name);
+localStorage.setItem("age",age);
+localStorage.setItem("height",height);
+localStorage.setItem("weight",weight);
+localStorage.setItem("goal",goal);
+
+document.getElementById("profile").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+
+document.getElementById("clientData").innerHTML=
+"<b>Name:</b> "+name+"<br>"+
+"<b>Goal:</b> "+goal;
+}
+
+function showWorkout(){
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("workout").classList.remove("hidden");
+
+let goal=localStorage.getItem("goal");
+let plan="";
+
+if(goal=="Fat Loss"){
+plan="Full Body + Cardio + HIIT";
+}else if(goal=="Muscle Gain"){
+plan="Chest, Back, Legs, Shoulders, Arms";
+}else{
+plan="Light Mobility + Stretching";
+}
+
+document.getElementById("workoutData").innerHTML=plan;
+}
+
+function showDiet(){
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("diet").classList.remove("hidden");
+
+let goal=localStorage.getItem("goal");
+let diet="";
+
+if(goal=="Fat Loss"){
+diet="Oats, Dal, Salad, Boiled Eggs";
+}else if(goal=="Muscle Gain"){
+diet="Banana Shake, Rice + Chicken, Milk";
+}else{
+diet="High Protein Balanced Diet";
+}
+
+document.getElementById("dietData").innerHTML=diet;
+}
+
+function showCalculator(){
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("calculator").classList.remove("hidden");
+}
+
+function calculateBMI(){
+let h=document.getElementById("calcHeight").value/100;
+let w=document.getElementById("calcWeight").value;
+let bmi=(w/(h*h)).toFixed(2);
+document.getElementById("bmiResult").innerHTML="BMI: "+bmi;
+}
+
+function backDashboard(){
+document.getElementById("workout").classList.add("hidden");
+document.getElementById("diet").classList.add("hidden");
+document.getElementById("calculator").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
